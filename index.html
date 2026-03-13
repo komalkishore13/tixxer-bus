@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tixxer Bus — Web3 Bus Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-name">Tixxer<span class="brand-accent">Bus</span></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+      <li><a href="#searchArea" class="nav-link" data-section="routes">Routes</a></li>
+      <li><a href="#" class="nav-link" data-section="tickets">My Tickets</a></li>
+      <li><a href="#infoSection" class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-powered">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+      Powered by Sepolia ETH
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ===== NETWORK WARNING BANNER ===== -->
+  <div class="network-banner hidden" id="networkBanner">
+    <div class="network-banner-content">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>You are not on the Sepolia testnet. Payments require Sepolia ETH.</span>
+      <button class="btn-switch-network" id="btnSwitchNetwork">Switch to Sepolia</button>
+    </div>
+  </div>
+
+  <!-- ===== HOME WRAPPER (Hero + Search) ===== -->
+  <div id="sectionSearch">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Tixxer<br><span class="text-gradient">Book Bus Tickets</span></h1>
+        <p class="hero-sub">Pay with Sepolia ETH via MetaMask.<br>Fast, simple, decentralized.</p>
+
+        <!-- Hero Illustration -->
+        <div class="hero-illustration">
+          <svg viewBox="0 0 480 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Road -->
+            <ellipse cx="240" cy="195" rx="220" ry="12" fill="#EDE8E1"/>
+            <rect x="60" y="188" width="360" height="3" rx="1.5" fill="#D5CCC0"/>
+            <!-- Dashes -->
+            <rect x="100" y="189" width="24" height="1" rx="0.5" fill="#FAF5EF"/>
+            <rect x="150" y="189" width="24" height="1" rx="0.5" fill="#FAF5EF"/>
+            <rect x="200" y="189" width="24" height="1" rx="0.5" fill="#FAF5EF"/>
+            <rect x="250" y="189" width="24" height="1" rx="0.5" fill="#FAF5EF"/>
+            <rect x="300" y="189" width="24" height="1" rx="0.5" fill="#FAF5EF"/>
+            <rect x="350" y="189" width="24" height="1" rx="0.5" fill="#FAF5EF"/>
+            <!-- Scrolling scenery (behind bus) -->
+            <g class="scenery-scroll">
+              <!-- === First set (0–480) === -->
+              <!-- ETH diamond 1 -->
+              <g transform="translate(60, 50) scale(0.6)" opacity="0.4">
+                <path d="M0 20L16 0L32 20L16 28Z" fill="#7B3F2A" fill-opacity="0.15" stroke="#7B3F2A" stroke-width="1.5"/>
+                <path d="M0 20L16 12L32 20" fill="#7B3F2A" fill-opacity="0.08"/>
+              </g>
+              <!-- Tree 1 -->
+              <g transform="translate(150, 140)" opacity="0.3">
+                <rect x="8" y="20" width="4" height="14" rx="2" fill="#7B3F2A"/>
+                <ellipse cx="10" cy="14" rx="12" ry="16" fill="#8C7060"/>
+                <ellipse cx="10" cy="10" rx="8" ry="12" fill="#8C7060" opacity="0.6"/>
+              </g>
+              <!-- Cloud 1 -->
+              <ellipse cx="80" cy="40" rx="30" ry="12" fill="#EDE8E1" fill-opacity="0.6"/>
+              <ellipse cx="100" cy="36" rx="20" ry="10" fill="#EDE8E1" fill-opacity="0.4"/>
+              <!-- ETH diamond 2 -->
+              <g transform="translate(395, 55)" opacity="0.6">
+                <path d="M0 20L16 0L32 20L16 28Z" fill="#F15A24" fill-opacity="0.15" stroke="#F15A24" stroke-width="1.5"/>
+                <path d="M0 20L16 12L32 20" fill="#F15A24" fill-opacity="0.08"/>
+              </g>
+              <!-- Tree 2 -->
+              <g transform="translate(320, 145)" opacity="0.22">
+                <rect x="6" y="16" width="4" height="12" rx="2" fill="#7B3F2A"/>
+                <ellipse cx="8" cy="10" rx="10" ry="14" fill="#8C7060"/>
+                <ellipse cx="8" cy="7" rx="7" ry="10" fill="#8C7060" opacity="0.6"/>
+              </g>
+              <!-- Cloud 2 -->
+              <ellipse cx="380" cy="30" rx="28" ry="10" fill="#EDE8E1" fill-opacity="0.5"/>
+              <ellipse cx="400" cy="26" rx="18" ry="8" fill="#EDE8E1" fill-opacity="0.3"/>
+
+              <!-- === Duplicate set (shifted +480) for seamless loop === -->
+              <!-- ETH diamond 1 dup -->
+              <g transform="translate(540, 50) scale(0.6)" opacity="0.4">
+                <path d="M0 20L16 0L32 20L16 28Z" fill="#7B3F2A" fill-opacity="0.15" stroke="#7B3F2A" stroke-width="1.5"/>
+                <path d="M0 20L16 12L32 20" fill="#7B3F2A" fill-opacity="0.08"/>
+              </g>
+              <!-- Tree 1 dup -->
+              <g transform="translate(630, 140)" opacity="0.3">
+                <rect x="8" y="20" width="4" height="14" rx="2" fill="#7B3F2A"/>
+                <ellipse cx="10" cy="14" rx="12" ry="16" fill="#8C7060"/>
+                <ellipse cx="10" cy="10" rx="8" ry="12" fill="#8C7060" opacity="0.6"/>
+              </g>
+              <!-- Cloud 1 dup -->
+              <ellipse cx="560" cy="40" rx="30" ry="12" fill="#EDE8E1" fill-opacity="0.6"/>
+              <ellipse cx="580" cy="36" rx="20" ry="10" fill="#EDE8E1" fill-opacity="0.4"/>
+              <!-- ETH diamond 2 dup -->
+              <g transform="translate(875, 55)" opacity="0.6">
+                <path d="M0 20L16 0L32 20L16 28Z" fill="#F15A24" fill-opacity="0.15" stroke="#F15A24" stroke-width="1.5"/>
+                <path d="M0 20L16 12L32 20" fill="#F15A24" fill-opacity="0.08"/>
+              </g>
+              <!-- Tree 2 dup -->
+              <g transform="translate(800, 145)" opacity="0.22">
+                <rect x="6" y="16" width="4" height="12" rx="2" fill="#7B3F2A"/>
+                <ellipse cx="8" cy="10" rx="10" ry="14" fill="#8C7060"/>
+                <ellipse cx="8" cy="7" rx="7" ry="10" fill="#8C7060" opacity="0.6"/>
+              </g>
+              <!-- Cloud 2 dup -->
+              <ellipse cx="860" cy="30" rx="28" ry="10" fill="#EDE8E1" fill-opacity="0.5"/>
+              <ellipse cx="880" cy="26" rx="18" ry="8" fill="#EDE8E1" fill-opacity="0.3"/>
+            </g>
+            <g class="bus-body-group">
+              <!-- Bus body -->
+              <rect x="120" y="100" width="240" height="88" rx="16" fill="#7B3F2A"/>
+              <rect x="120" y="100" width="240" height="88" rx="16" fill="url(#busPaint)" fill-opacity="0.3"/>
+              <!-- Windows -->
+              <rect x="142" y="112" width="36" height="30" rx="6" fill="#FAF5EF" fill-opacity="0.9"/>
+              <rect x="186" y="112" width="36" height="30" rx="6" fill="#FAF5EF" fill-opacity="0.9"/>
+              <rect x="230" y="112" width="36" height="30" rx="6" fill="#FAF5EF" fill-opacity="0.9"/>
+              <rect x="274" y="112" width="36" height="30" rx="6" fill="#FAF5EF" fill-opacity="0.9"/>
+              <rect x="318" y="112" width="30" height="30" rx="6" fill="#FAF5EF" fill-opacity="0.9"/>
+              <!-- Window reflections -->
+              <rect x="145" y="115" width="4" height="24" rx="2" fill="#ffffff" fill-opacity="0.4"/>
+              <rect x="189" y="115" width="4" height="24" rx="2" fill="#ffffff" fill-opacity="0.4"/>
+              <rect x="233" y="115" width="4" height="24" rx="2" fill="#ffffff" fill-opacity="0.4"/>
+              <rect x="277" y="115" width="4" height="24" rx="2" fill="#ffffff" fill-opacity="0.4"/>
+              <!-- Front windshield -->
+              <path d="M120 116C120 107.163 127.163 100 136 100H142V148H120V116Z" fill="#F15A24" fill-opacity="0.2"/>
+              <!-- Door -->
+              <rect x="142" y="150" width="28" height="38" rx="4" fill="#5A2E1C"/>
+              <rect x="148" y="154" width="16" height="18" rx="3" fill="#FAF5EF" fill-opacity="0.6"/>
+              <!-- Stripe -->
+              <rect x="120" y="148" width="240" height="4" rx="2" fill="#F15A24"/>
+              <!-- Bumper -->
+              <rect x="116" y="152" width="252" height="6" rx="3" fill="#5A2E1C"/>
+              <!-- Headlights -->
+              <circle cx="128" cy="168" r="6" fill="#F5C542"/>
+              <circle cx="128" cy="168" r="3" fill="#FFF3C4"/>
+              <rect x="352" y="162" width="12" height="8" rx="3" fill="#E53E3E" fill-opacity="0.8"/>
+              <!-- Front Wheel -->
+              <circle cx="175" cy="188" r="18" fill="#3B2318"/>
+              <g class="wheel-spin" style="transform-origin: 175px 188px;">
+                <circle cx="175" cy="188" r="10" fill="#5A2E1C"/>
+                <circle cx="175" cy="188" r="4" fill="#8C7060"/>
+                <line x1="175" y1="179" x2="175" y2="197" stroke="#8C7060" stroke-width="1.2" opacity="0.5"/>
+                <line x1="166" y1="188" x2="184" y2="188" stroke="#8C7060" stroke-width="1.2" opacity="0.5"/>
+                <line x1="169" y1="182" x2="181" y2="194" stroke="#8C7060" stroke-width="1" opacity="0.3"/>
+                <line x1="181" y1="182" x2="169" y2="194" stroke="#8C7060" stroke-width="1" opacity="0.3"/>
+              </g>
+              <!-- Rear Wheel -->
+              <circle cx="325" cy="188" r="18" fill="#3B2318"/>
+              <g class="wheel-spin" style="transform-origin: 325px 188px;">
+                <circle cx="325" cy="188" r="10" fill="#5A2E1C"/>
+                <circle cx="325" cy="188" r="4" fill="#8C7060"/>
+                <line x1="325" y1="179" x2="325" y2="197" stroke="#8C7060" stroke-width="1.2" opacity="0.5"/>
+                <line x1="316" y1="188" x2="334" y2="188" stroke="#8C7060" stroke-width="1.2" opacity="0.5"/>
+                <line x1="319" y1="182" x2="331" y2="194" stroke="#8C7060" stroke-width="1" opacity="0.3"/>
+                <line x1="331" y1="182" x2="319" y2="194" stroke="#8C7060" stroke-width="1" opacity="0.3"/>
+              </g>
+            </g>
+            <!-- Gradient def -->
+            <defs>
+              <linearGradient id="busPaint" x1="120" y1="100" x2="360" y2="188" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F15A24" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#7B3F2A" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <button class="btn-cta" id="btnCTA">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          Search Buses Now
+        </button>
+      </div>
+    </section>
+
+    <!-- Wave: Hero → Search -->
+    <div class="wave-divider wave-1">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 C240,120 480,20 720,60 C960,100 1200,30 1440,70 L1440,120 L0,120 Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <!-- ===== SEARCH SECTION ===== -->
+    <section class="search-section" id="searchArea">
+      <div class="search-container">
+        <h2 class="search-heading">Find Your Bus</h2>
+        <p class="search-subtext">Choose your route and travel date to explore available buses.</p>
+
+        <div class="search-card glass">
+          <div class="search-fields">
+            <div class="field">
+              <label for="from">From</label>
+              <select id="from"></select>
+            </div>
+
+            <button class="swap-btn" id="btnSwap" title="Swap cities">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+              </svg>
+            </button>
+
+            <div class="field">
+              <label for="to">To</label>
+              <select id="to"></select>
+            </div>
+
+            <div class="field">
+              <label for="date">Travel Date</label>
+              <input type="date" id="date">
+            </div>
+          </div>
+
+          <button class="btn-primary" id="btnSearch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            Search Buses
+          </button>
+        </div>
+      </div>
+
+      <!-- Results appear below the search card -->
+      <div class="results-wrapper hidden" id="resultsWrapper">
+        <div class="results-header">
+          <h2 id="resultsTitle">Available Buses</h2>
+          <span class="results-count" id="resultsCount"></span>
+        </div>
+        <div class="bus-list" id="busList"></div>
+      </div>
+    </section>
+
+    <!-- Wave: Search → Info Section -->
+    <div class="wave-divider wave-2">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C180,100 360,0 540,50 C720,100 900,10 1080,60 C1200,90 1320,40 1440,50 L1440,120 L0,120 Z" fill="#FAF5EF"/>
+      </svg>
+    </div>
+
+    <!-- ===== INFORMATION SECTION ===== -->
+    <section class="info-section" id="infoSection">
+      <div class="info-container">
+        <h2 class="info-heading">Get in Touch</h2>
+        <p class="info-subtext">Have questions? Reach out to us through any of these channels.</p>
+
+        <div class="info-cards">
+
+          <!-- Call Us -->
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <h3 class="info-card-title">Call Us</h3>
+            <p class="info-card-desc">+91 9000000000</p>
+          </div>
+
+          <!-- Email Support -->
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <h3 class="info-card-title">Email Support</h3>
+            <p class="info-card-desc">support@tixxerbus.com</p>
+          </div>
+
+          <!-- Office Location -->
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 class="info-card-title">Office Location</h3>
+            <p class="info-card-desc">Chennai, India</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave: Booking Form → Footer/End -->
+    <div class="wave-divider wave-3">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C360,100 720,0 1080,50 C1260,75 1380,30 1440,40 L1440,100 L0,100 Z" fill="#F3E7D8"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- ===== SEAT SELECTION ===== -->
+  <section class="section hidden" id="sectionSeats">
+    <div class="container-wide">
+      <div class="section-header">
+        <button class="btn-back" id="btnBackToResults">← Back</button>
+        <h2>Select Your Seat</h2>
+        <p id="busLabel" class="route-label"></p>
+      </div>
+
+      <div class="seat-panel">
+        <!-- Left: Seat Map -->
+        <div class="seat-map-wrapper glass">
+          <div class="seat-legend">
+            <span class="legend-item"><span class="seat-box available"></span> Available</span>
+            <span class="legend-item"><span class="seat-box selected"></span> Selected</span>
+            <span class="legend-item"><span class="seat-box booked"></span> Booked</span>
+          </div>
+
+          <div class="bus-frame">
+            <div class="bus-front">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              <span>Driver</span>
+            </div>
+            <div class="seat-grid" id="seatGrid"></div>
+          </div>
+        </div>
+
+        <!-- Right: Booking Summary -->
+        <div class="booking-summary glass" id="bookingSummary">
+          <h3 class="summary-title">Booking Summary</h3>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span class="summary-label">Route</span>
+              <span class="summary-value" id="sumRoute">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Operator</span>
+              <span class="summary-value" id="sumOperator">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Bus Type</span>
+              <span class="summary-value" id="sumType">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Date</span>
+              <span class="summary-value" id="sumDate">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Departure</span>
+              <span class="summary-value" id="sumDeparture">—</span>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-seats-section">
+            <span class="summary-label">Selected Seats</span>
+            <div class="selected-seat-tags" id="selectedSeatTags">
+              <span class="no-seats-msg">Click a seat to select</span>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span class="summary-label">Price per seat</span>
+              <span class="summary-value" id="sumPricePerSeat">—</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total</span>
+              <span id="sumTotal">0.0000 ETH</span>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-continue hidden" id="btnContinue">
+            Continue to Payment
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING REVIEW ===== -->
+  <section class="section hidden" id="sectionReview">
+    <div class="container">
+      <div class="section-header">
+        <button class="btn-back" id="btnBackToSeats">← Back</button>
+        <h2>Review Booking</h2>
+      </div>
+      <div class="review-card glass">
+        <div class="review-row"><span>Route</span><span id="revRoute"></span></div>
+        <div class="review-row"><span>Bus</span><span id="revBus"></span></div>
+        <div class="review-row"><span>Date</span><span id="revDate"></span></div>
+        <div class="review-row"><span>Departure</span><span id="revTime"></span></div>
+        <div class="review-row"><span>Seat(s)</span><span id="revSeats"></span></div>
+        <div class="review-row total"><span>Total</span><span id="revTotal"></span></div>
+      </div>
+      <button class="btn-primary" id="btnPay">Pay with MetaMask</button>
+    </div>
+  </section>
+
+  <!-- ===== TICKET CONFIRMATION ===== -->
+  <section class="section hidden" id="sectionTicket">
+    <div class="container center">
+      <div class="ticket-wrapper">
+        <!-- Success header (outside the downloadable ticket) -->
+        <div class="ticket-success-header">
+          <div class="ticket-check">✓</div>
+          <h2>Booking Confirmed!</h2>
+          <p class="ticket-sub">Your digital boarding pass is ready.</p>
+        </div>
+
+        <!-- Downloadable boarding pass -->
+        <div class="boarding-pass" id="boardingPass">
+          <!-- Top strip -->
+          <div class="bp-header">
+            <div class="bp-brand">
+              <span class="bp-brand-icon">🚌</span>
+              <span class="bp-brand-name">Tixxer<span class="bp-brand-accent">Bus</span></span>
+            </div>
+            <div class="bp-pass-label">BOARDING PASS</div>
+            <div class="bp-booking-id" id="tickBookingId">TXR-XXXXXX</div>
+          </div>
+
+          <!-- Route section -->
+          <div class="bp-route">
+            <div class="bp-city">
+              <span class="bp-city-label">FROM</span>
+              <span class="bp-city-name" id="tickFrom">—</span>
+            </div>
+            <div class="bp-route-arrow">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m0 0l-4-4m4 4l-4 4"/>
+              </svg>
+            </div>
+            <div class="bp-city bp-city-right">
+              <span class="bp-city-label">TO</span>
+              <span class="bp-city-name" id="tickTo">—</span>
+            </div>
+          </div>
+
+          <!-- Tear line -->
+          <div class="bp-tear">
+            <div class="bp-tear-circle bp-tear-left"></div>
+            <div class="bp-tear-line"></div>
+            <div class="bp-tear-circle bp-tear-right"></div>
+          </div>
+
+          <!-- Details grid -->
+          <div class="bp-details">
+            <div class="bp-detail">
+              <span class="bp-detail-label">OPERATOR</span>
+              <span class="bp-detail-value" id="tickOperator">—</span>
+            </div>
+            <div class="bp-detail">
+              <span class="bp-detail-label">DATE</span>
+              <span class="bp-detail-value" id="tickDate">—</span>
+            </div>
+            <div class="bp-detail">
+              <span class="bp-detail-label">DEPARTURE</span>
+              <span class="bp-detail-value bp-time" id="tickDeparture">—</span>
+            </div>
+            <div class="bp-detail">
+              <span class="bp-detail-label">ARRIVAL</span>
+              <span class="bp-detail-value bp-time" id="tickArrival">—</span>
+            </div>
+            <div class="bp-detail">
+              <span class="bp-detail-label">SEAT(S)</span>
+              <span class="bp-detail-value bp-seats" id="tickSeats">—</span>
+            </div>
+            <div class="bp-detail">
+              <span class="bp-detail-label">BUS TYPE</span>
+              <span class="bp-detail-value" id="tickBusType">—</span>
+            </div>
+          </div>
+
+          <!-- Tear line -->
+          <div class="bp-tear">
+            <div class="bp-tear-circle bp-tear-left"></div>
+            <div class="bp-tear-line"></div>
+            <div class="bp-tear-circle bp-tear-right"></div>
+          </div>
+
+          <!-- Blockchain info -->
+          <div class="bp-chain">
+            <div class="bp-chain-row">
+              <span class="bp-detail-label">WALLET</span>
+              <span class="bp-chain-value" id="tickWallet">—</span>
+            </div>
+            <div class="bp-chain-row">
+              <span class="bp-detail-label">TX HASH</span>
+              <span class="bp-chain-value" id="tickTx">—</span>
+            </div>
+            <div class="bp-chain-row">
+              <span class="bp-detail-label">NETWORK</span>
+              <span class="bp-chain-value bp-network-badge">Sepolia Testnet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions (outside the downloadable ticket) -->
+        <div class="ticket-actions">
+          <button class="btn-primary btn-download" id="btnDownloadTicket">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Ticket
+          </button>
+          <button class="btn-secondary" id="btnNewBooking">Book Another Ticket</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MY TICKETS ===== -->
+  <section class="section hidden" id="sectionMyTickets">
+    <div class="container">
+      <div class="section-header">
+        <h2>My Tickets</h2>
+      </div>
+      <div id="myTicketsList">
+        <div class="no-tickets" id="noTicketsMsg">
+          <div class="no-tickets-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.4">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M2 10h20"/>
+            </svg>
+          </div>
+          <h3>No tickets yet</h3>
+          <p>Your booked tickets will appear here after a successful payment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+  <script src="web3.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
