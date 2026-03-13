@@ -1066,6 +1066,10 @@ function generateBookingId() {
 
 // ===== PAYMENT =====
 async function handlePayment() {
+  // Auth gate — block payment if not logged in
+  const tixxerUser = requireTixxerAuth();
+  if (!tixxerUser) return;
+
   const bus = state.selectedBus;
   const total = (bus.price * state.selectedSeats.length).toFixed(4);
 
